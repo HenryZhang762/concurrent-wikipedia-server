@@ -1,0 +1,50 @@
+plugins {
+    id 'java'
+    id 'jacoco'
+    id 'antlr'
+}
+
+group 'ca.ubc.ece.cpen221'
+version '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // JUnit 6.1.2
+    testImplementation platform('org.junit:junit-bom:6.1.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // JetBrains annotations
+    implementation 'org.jetbrains:annotations:24.0.0'
+
+    // JWiki (Wikipedia API) and its logging backend
+    implementation 'io.github.fastily:jwiki:1.11.0'
+    implementation 'org.slf4j:slf4j-simple:2.0.16'
+
+    // Gson (JSON requests and responses)
+    implementation 'com.google.code.gson:gson:2.14.0'
+
+    // sqids (optional: unique ids for Bufferable items)
+    implementation 'org.sqids:sqids:0.1.0'
+
+    // ANTLR (optional, Task 5 only). Put grammars (.g4) under src/main/antlr.
+    // With no grammar files this does nothing: the generate task is skipped.
+    antlr 'org.antlr:antlr4:4.13.2'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
